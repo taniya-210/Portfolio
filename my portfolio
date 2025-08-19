@@ -1,0 +1,500 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Taniya Thakur - Software Developer Portfolio</title>
+    <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            font-family: 'Inter', sans-serif;
+        }
+        
+        .gradient-bg {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        }
+        
+        .skill-bar {
+            transition: width 1s ease-in-out;
+        }
+        
+        .card-hover {
+            transition: all 0.3s ease;
+        }
+        
+        .card-hover:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+        }
+        
+        .dark-theme {
+            background-color: #1a1a1a;
+            color: #ffffff;
+        }
+        
+        .dark-theme .bg-white {
+            background-color: #2d2d2d !important;
+        }
+        
+        .dark-theme .text-gray-800 {
+            color: #ffffff !important;
+        }
+        
+        .dark-theme .text-gray-600 {
+            color: #cccccc !important;
+        }
+        
+        .theme-toggle {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            z-index: 1000;
+            background: #667eea;
+            color: white;
+            border: none;
+            border-radius: 50%;
+            width: 50px;
+            height: 50px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .theme-toggle:hover {
+            background: #764ba2;
+            transform: scale(1.1);
+        }
+        
+        @media print {
+            .theme-toggle { display: none; }
+            * { -webkit-print-color-adjust: exact; }
+        }
+        
+        .animate-fadeIn {
+            animation: fadeIn 0.6s ease-in;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .section-spacing {
+            padding: 2rem 0;
+        }
+        
+        @media (max-width: 768px) {
+            .section-spacing {
+                padding: 1rem 0;
+            }
+        }
+    </style>
+</head>
+<body class="bg-gray-50 transition-colors duration-300">
+    <!-- Theme Toggle Button -->
+    <button class="theme-toggle" onclick="toggleTheme()" title="Toggle Dark/Light Mode">
+        <i class="fas fa-moon" id="theme-icon"></i>
+    </button>
+
+    <!-- Header Section -->
+    <header class="gradient-bg text-white section-spacing">
+        <div class="container mx-auto px-6 text-center animate-fadeIn">
+            <div class="mb-6">
+                <div class="w-32 h-32 bg-white bg-opacity-20 rounded-full mx-auto mb-4 flex items-center justify-center">
+                    <i class="fas fa-user text-4xl"></i>
+                </div>
+                <h1 class="text-4xl md:text-5xl font-bold mb-2">Taniya Thakur</h1>
+                <p class="text-xl md:text-2xl mb-4">Software Developer & Data Science Enthusiast</p>
+                <div class="flex justify-center space-x-4 mb-6">
+                    <a href="mailto:taniyathakur210@gmail.com" class="hover:text-yellow-300 transition-colors">
+                        <i class="fas fa-envelope text-xl"></i>
+                    </a>
+                    <a href="https://github.com" class="hover:text-yellow-300 transition-colors">
+                        <i class="fab fa-github text-xl"></i>
+                    </a>
+                    <a href="https://linkedin.com" class="hover:text-yellow-300 transition-colors">
+                        <i class="fab fa-linkedin text-xl"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="container mx-auto px-6">
+        <!-- About Section -->
+        <section class="section-spacing animate-fadeIn">
+            <div class="bg-white rounded-lg shadow-lg p-8 card-hover">
+                <h2 class="text-3xl font-bold text-gray-800 mb-6 text-center">
+                    <i class="fas fa-user-circle mr-2 text-blue-600"></i>About Me
+                </h2>
+                <div class="grid md:grid-cols-2 gap-8">
+                    <div>
+                        <h3 class="text-xl font-semibold text-gray-800 mb-3">Professional Summary</h3>
+                        <p class="text-gray-600 mb-4">
+                            Passionate software developer and data science enthusiast currently pursuing my studies at Gyan Ganga Institute of Technology and Science. I have a strong foundation in programming languages and actively participate in hackathons and open-source contributions.
+                        </p>
+                        <h3 class="text-xl font-semibold text-gray-800 mb-3">GSoC Aspirations</h3>
+                        <p class="text-gray-600">
+                            Aspiring to contribute to Google Summer of Code projects, focusing on data science and software engineering initiatives that create meaningful impact in the open-source community.
+                        </p>
+                    </div>
+                    <div>
+                        <h3 class="text-xl font-semibold text-gray-800 mb-3">Education</h3>
+                        <div class="bg-gray-50 p-4 rounded-lg mb-4">
+                            <h4 class="font-semibold text-gray-800">Gyan Ganga Institute of Technology and Science</h4>
+                            <p class="text-gray-600">Located beside Bargi Hills</p>
+                            <p class="text-gray-600">Computer Science & Engineering</p>
+                        </div>
+                        <h3 class="text-xl font-semibold text-gray-800 mb-3">Languages</h3>
+                        <div class="space-y-2">
+                            <div class="flex justify-between">
+                                <span class="text-gray-800">Hindi</span>
+                                <span class="text-gray-600">Native</span>
+                            </div>
+                            <div class="flex justify-between">
+                                <span class="text-gray-800">English</span>
+                                <span class="text-gray-600">Fluent</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Technical Skills Section -->
+        <section class="section-spacing animate-fadeIn">
+            <div class="bg-white rounded-lg shadow-lg p-8 card-hover">
+                <h2 class="text-3xl font-bold text-gray-800 mb-6 text-center">
+                    <i class="fas fa-code mr-2 text-green-600"></i>Technical Skills
+                </h2>
+                <div class="grid md:grid-cols-2 gap-8">
+                    <div>
+                        <h3 class="text-xl font-semibold text-gray-800 mb-4">Programming Languages</h3>
+                        <div class="space-y-4">
+                            <div>
+                                <div class="flex justify-between mb-1">
+                                    <span class="text-gray-700">Python</span>
+                                    <span class="text-gray-600">Intermediate</span>
+                                </div>
+                                <div class="bg-gray-200 rounded-full h-2">
+                                    <div class="bg-blue-600 h-2 rounded-full skill-bar" style="width: 70%"></div>
+                                </div>
+                            </div>
+                            <div>
+                                <div class="flex justify-between mb-1">
+                                    <span class="text-gray-700">C++</span>
+                                    <span class="text-gray-600">Intermediate</span>
+                                </div>
+                                <div class="bg-gray-200 rounded-full h-2">
+                                    <div class="bg-green-600 h-2 rounded-full skill-bar" style="width: 65%"></div>
+                                </div>
+                            </div>
+                            <div>
+                                <div class="flex justify-between mb-1">
+                                    <span class="text-gray-700">C (with OOPM & DSA)</span>
+                                    <span class="text-gray-600">Intermediate</span>
+                                </div>
+                                <div class="bg-gray-200 rounded-full h-2">
+                                    <div class="bg-purple-600 h-2 rounded-full skill-bar" style="width: 60%"></div>
+                                </div>
+                            </div>
+                            <div>
+                                <div class="flex justify-between mb-1">
+                                    <span class="text-gray-700">Java</span>
+                                    <span class="text-gray-600">Beginner</span>
+                                </div>
+                                <div class="bg-gray-200 rounded-full h-2">
+                                    <div class="bg-red-600 h-2 rounded-full skill-bar" style="width: 40%"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div>
+                        <h3 class="text-xl font-semibold text-gray-800 mb-4">Tools & Technologies</h3>
+                        <div class="grid grid-cols-2 gap-4">
+                            <div class="bg-gray-50 p-3 rounded-lg text-center">
+                                <i class="fas fa-code text-2xl text-blue-600 mb-2"></i>
+                                <p class="text-gray-700 font-medium">VS Code</p>
+                            </div>
+                            <div class="bg-gray-50 p-3 rounded-lg text-center">
+                                <i class="fab fa-github text-2xl text-gray-800 mb-2"></i>
+                                <p class="text-gray-700 font-medium">GitHub</p>
+                            </div>
+                            <div class="bg-gray-50 p-3 rounded-lg text-center">
+                                <i class="fas fa-laptop-code text-2xl text-orange-600 mb-2"></i>
+                                <p class="text-gray-700 font-medium">Eclipse</p>
+                            </div>
+                            <div class="bg-gray-50 p-3 rounded-lg text-center">
+                                <i class="fas fa-database text-2xl text-green-600 mb-2"></i>
+                                <p class="text-gray-700 font-medium">Data Science</p>
+                            </div>
+                        </div>
+                        <div class="mt-6">
+                            <h4 class="font-semibold text-gray-800 mb-2">Areas of Interest</h4>
+                            <div class="flex flex-wrap gap-2">
+                                <span class="bg-blue-100 text-blue-800 px-3 py-1 rounded-full text-sm">Data Science</span>
+                                <span class="bg-green-100 text-green-800 px-3 py-1 rounded-full text-sm">Software Engineering</span>
+                                <span class="bg-purple-100 text-purple-800 px-3 py-1 rounded-full text-sm">Open Source</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Projects Section -->
+        <section class="section-spacing animate-fadeIn">
+            <div class="bg-white rounded-lg shadow-lg p-8 card-hover">
+                <h2 class="text-3xl font-bold text-gray-800 mb-6 text-center">
+                    <i class="fas fa-project-diagram mr-2 text-yellow-600"></i>Featured Projects
+                </h2>
+                <div class="grid md:grid-cols-1 gap-6">
+                    <div class="border border-gray-200 rounded-lg p-6 hover:shadow-md transition-shadow">
+                        <div class="flex items-start justify-between mb-4">
+                            <div>
+                                <h3 class="text-xl font-semibold text-gray-800 mb-2">Voter Verification System</h3>
+                                <p class="text-gray-600 mb-3">
+                                    A comprehensive voter verification system developed during Google Hackathon, focusing on secure and efficient voter authentication processes.
+                                </p>
+                            </div>
+                            <i class="fas fa-vote-yea text-3xl text-blue-600"></i>
+                        </div>
+                        <div class="mb-4">
+                            <h4 class="font-semibold text-gray-800 mb-2">Technologies Used:</h4>
+                            <div class="flex flex-wrap gap-2">
+                                <span class="bg-yellow-100 text-yellow-800 px-2 py-1 rounded text-sm">Python</span>
+                                <span class="bg-blue-100 text-blue-800 px-2 py-1 rounded text-sm">Data Processing</span>
+                                <span class="bg-green-100 text-green-800 px-2 py-1 rounded text-sm">Security</span>
+                            </div>
+                        </div>
+                        <div class="flex space-x-4">
+                            <a href="https://github.com" class="text-blue-600 hover:text-blue-800 transition-colors">
+                                <i class="fab fa-github mr-1"></i>View on GitHub
+                            </a>
+                            <span class="text-green-600">
+                                <i class="fas fa-trophy mr-1"></i>Google Hackathon Project
+                            </span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Experience & Achievements Section -->
+        <section class="section-spacing animate-fadeIn">
+            <div class="bg-white rounded-lg shadow-lg p-8 card-hover">
+                <h2 class="text-3xl font-bold text-gray-800 mb-6 text-center">
+                    <i class="fas fa-trophy mr-2 text-orange-600"></i>Experience & Achievements
+                </h2>
+                <div class="grid md:grid-cols-2 gap-8">
+                    <div>
+                        <h3 class="text-xl font-semibold text-gray-800 mb-4">Hackathons & Competitions</h3>
+                        <div class="space-y-4">
+                            <div class="flex items-center space-x-3">
+                                <i class="fas fa-medal text-yellow-500 text-xl"></i>
+                                <div>
+                                    <h4 class="font-semibold text-gray-800">Smart India Hackathon (SIH)</h4>
+                                    <p class="text-gray-600 text-sm">National level hackathon participant</p>
+                                </div>
+                            </div>
+                            <div class="flex items-center space-x-3">
+                                <i class="fab fa-google text-blue-500 text-xl"></i>
+                                <div>
+                                    <h4 class="font-semibold text-gray-800">Google Hackathon</h4>
+                                    <p class="text-gray-600 text-sm">Developed Voter Verification System</p>
+                                </div>
+                            </div>
+                            <div class="flex items-center space-x-3">
+                                <i class="fas fa-code text-purple-500 text-xl"></i>
+                                <div>
+                                    <h4 class="font-semibold text-gray-800">Coding Ninjas Competition</h4>
+                                    <p class="text-gray-600 text-sm">Competitive programming participant</p>
+                                </div>
+                            </div>
+                            <div class="flex items-center space-x-3">
+                                <i class="fas fa-gamepad text-green-500 text-xl"></i>
+                                <div>
+                                    <h4 class="font-semibold text-gray-800">Google Arcade</h4>
+                                    <p class="text-gray-600 text-sm">Active participant in Google Arcade program</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div>
+                        <h3 class="text-xl font-semibold text-gray-800 mb-4">Events & Contributions</h3>
+                        <div class="space-y-4">
+                            <div class="flex items-center space-x-3">
+                                <i class="fas fa-cloud text-blue-500 text-xl"></i>
+                                <div>
+                                    <h4 class="font-semibold text-gray-800">Google Cloud Event - Bhopal</h4>
+                                    <p class="text-gray-600 text-sm">Attended cloud computing workshop</p>
+                                </div>
+                            </div>
+                            <div class="flex items-center space-x-3">
+                                <i class="fab fa-github text-gray-800 text-xl"></i>
+                                <div>
+                                    <h4 class="font-semibold text-gray-800">Open Source Contributor</h4>
+                                    <p class="text-gray-600 text-sm">Active contributor to various open source projects</p>
+                                </div>
+                            </div>
+                            <div class="bg-gradient-to-r from-blue-50 to-purple-50 p-4 rounded-lg mt-6">
+                                <h4 class="font-semibold text-gray-800 mb-2">
+                                    <i class="fas fa-bullseye mr-2 text-red-500"></i>Current Goals
+                                </h4>
+                                <ul class="text-gray-600 space-y-1">
+                                    <li>• Contributing to Google Summer of Code projects</li>
+                                    <li>• Advancing data science and ML skills</li>
+                                    <li>• Building impactful open source projects</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Contact Section -->
+        <section class="section-spacing animate-fadeIn">
+            <div class="bg-white rounded-lg shadow-lg p-8 card-hover">
+                <h2 class="text-3xl font-bold text-gray-800 mb-6 text-center">
+                    <i class="fas fa-envelope mr-2 text-red-600"></i>Get In Touch
+                </h2>
+                <div class="grid md:grid-cols-2 gap-8">
+                    <div>
+                        <h3 class="text-xl font-semibold text-gray-800 mb-4">Contact Information</h3>
+                        <div class="space-y-4">
+                            <div class="flex items-center space-x-3">
+                                <i class="fas fa-envelope text-red-500 text-xl"></i>
+                                <div>
+                                    <p class="font-semibold text-gray-800">Email</p>
+                                    <a href="mailto:taniyathakur210@gmail.com" class="text-blue-600 hover:text-blue-800">
+                                        taniyathakur210@gmail.com
+                                    </a>
+                                </div>
+                            </div>
+                            <div class="flex items-center space-x-3">
+                                <i class="fas fa-map-marker-alt text-green-500 text-xl"></i>
+                                <div>
+                                    <p class="font-semibold text-gray-800">Location</p>
+                                    <p class="text-gray-600">Gyan Ganga Institute of Technology and Science<br>
+                                    Beside Bargi Hills</p>
+                                </div>
+                            </div>
+                            <div class="flex items-center space-x-3">
+                                <i class="fab fa-github text-gray-800 text-xl"></i>
+                                <div>
+                                    <p class="font-semibold text-gray-800">GitHub</p>
+                                    <a href="https://github.com" class="text-blue-600 hover:text-blue-800">
+                                        View My Projects
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div>
+                        <h3 class="text-xl font-semibold text-gray-800 mb-4">Send a Message</h3>
+                        <form class="space-y-4">
+                            <div>
+                                <input type="text" placeholder="Your Name" 
+                                       class="w-full p-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent">
+                            </div>
+                            <div>
+                                <input type="email" placeholder="Your Email" 
+                                       class="w-full p-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent">
+                            </div>
+                            <div>
+                                <textarea placeholder="Your Message" rows="4" 
+                                          class="w-full p-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent"></textarea>
+                            </div>
+                            <button type="submit" 
+                                    class="w-full bg-gradient-to-r from-blue-500 to-purple-600 text-white py-3 px-6 rounded-lg hover:from-blue-600 hover:to-purple-700 transition-all duration-300">
+                                <i class="fas fa-paper-plane mr-2"></i>Send Message
+                            </button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-gray-800 text-white text-center py-6 mt-12">
+        <p>&copy; 2024 Taniya Thakur. All rights reserved.</p>
+        <div class="flex justify-center space-x-4 mt-2">
+            <a href="mailto:taniyathakur210@gmail.com" class="hover:text-yellow-300 transition-colors">
+                <i class="fas fa-envelope"></i>
+            </a>
+            <a href="https://github.com" class="hover:text-yellow-300 transition-colors">
+                <i class="fab fa-github"></i>
+            </a>
+            <a href="https://linkedin.com" class="hover:text-yellow-300 transition-colors">
+                <i class="fab fa-linkedin"></i>
+            </a>
+        </div>
+    </footer>
+
+    <script>
+        function toggleTheme() {
+            const body = document.body;
+            const themeIcon = document.getElementById('theme-icon');
+            
+            body.classList.toggle('dark-theme');
+            
+            if (body.classList.contains('dark-theme')) {
+                themeIcon.className = 'fas fa-sun';
+                localStorage.setItem('theme', 'dark');
+            } else {
+                themeIcon.className = 'fas fa-moon';
+                localStorage.setItem('theme', 'light');
+            }
+        }
+
+        // Load saved theme
+        window.addEventListener('load', function() {
+            const savedTheme = localStorage.getItem('theme');
+            const themeIcon = document.getElementById('theme-icon');
+            
+            if (savedTheme === 'dark') {
+                document.body.classList.add('dark-theme');
+                themeIcon.className = 'fas fa-sun';
+            }
+        });
+
+        // Animate skill bars on scroll
+        function animateSkillBars() {
+            const skillBars = document.querySelectorAll('.skill-bar');
+            skillBars.forEach(bar => {
+                const width = bar.style.width;
+                bar.style.width = '0%';
+                setTimeout(() => {
+                    bar.style.width = width;
+                }, 100);
+            });
+        }
+
+        // Trigger animations when page loads
+        window.addEventListener('load', function() {
+            setTimeout(animateSkillBars, 500);
+        });
+
+        // Form submission
+        document.querySelector('form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            alert('Thank you for your message! I\'ll get back to you soon.');
+            this.reset();
+        });
+
+        // Smooth scrolling for anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                document.querySelector(this.getAttribute('href')).scrollIntoView({
+                    behavior: 'smooth'
+                });
+            });
+        });
+    </script>
+</body>
+</html>
